@@ -1360,7 +1360,6 @@ private fun PlayerControlsBlock(
             com.music.spotui.extensions.ExtensionPlayerButtons(extTrack)
             Spacer(Modifier.height(18.dp))
         }
-    }
 }
 
 /**
