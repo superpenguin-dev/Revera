@@ -38,6 +38,7 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -178,7 +179,7 @@ internal val PLAYER_MAX_WIDTH = 560.dp
 /** How long the sleeve takes to travel between the full player and the header. */
 private const val PANEL_TRAVEL_MS = com.music.spotui.ui.immersive.motion.ImmersiveMotion.LONG_MS
 
-private val ArtCorner = RoundedCornerShape(8.dp)
+private val ArtCorner = RoundedCornerShape(18.dp)
 private const val HERO_FADE_FRACTION = 0.42f
 private const val MIX_BEAT_GROW = 0.025f
 
@@ -1303,44 +1304,63 @@ private fun PlayerControlsBlock(
     onSourceLong: (() -> Unit)? = null,
     compact: Boolean = false,
 ) {
-    PlayerScrubber(
-        state = state,
-        onSeek = actions.seekTo,
-        onSource = onSource,
-        onSourceLong = onSourceLong,
-    )
-    Spacer(Modifier.height(8.dp))
-    TransportRow(
-        isPlaying = state.playing,
-        isLoading = state.buffering,
-        onPrevious = onPreviousStep,
-        onPlayPause = actions.playPause,
-        onNext = onNextStep,
-        compact = compact,
-    )
-    Spacer(Modifier.height(if (showVolume) 12.dp else 6.dp))
-    if (showVolume) {
-        VolumeRow(volume)
-        Spacer(Modifier.height(6.dp))
+    val surfaceShape = RoundedCornerShape(26.dp)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(surfaceShape)
+            .background(
+                Brush.verticalGradient(
+                    listOf(
+                        Color.White.copy(alpha = 0.105f),
+                        Color.White.copy(alpha = 0.045f),
+                        Color.Black.copy(alpha = 0.12f),
+                    ),
+                ),
+            )
+            .border(1.dp, Color.White.copy(alpha = 0.14f), surfaceShape)
+            .padding(horizontal = 18.dp, vertical = 14.dp),
+    ) {
+            PlayerScrubber(
+                state = state,
+                onSeek = actions.seekTo,
+                onSource = onSource,
+                onSourceLong = onSourceLong,
+            )
+            Spacer(Modifier.height(8.dp))
+            TransportRow(
+                isPlaying = state.playing,
+                isLoading = state.buffering,
+                onPrevious = onPreviousStep,
+                onPlayPause = actions.playPause,
+                onNext = onNextStep,
+                compact = compact,
+            )
+            Spacer(Modifier.height(if (showVolume) 12.dp else 6.dp))
+            if (showVolume) {
+                VolumeRow(volume)
+                Spacer(Modifier.height(6.dp))
+            }
+            PlayerActionRow(
+                lyricsOpen = lyricsOpen,
+                queueOpen = queueOpen,
+                shuffleEnabled = state.shuffle || state.smart,
+                smartEnabled = state.smart,
+                repeatMode = state.repeatMode,
+                deviceActive = state.deviceName != null,
+                onToggleLyrics = onToggleLyrics,
+                onToggleQueue = onToggleQueue,
+                onToggleShuffle = actions.toggleShuffle,
+                onCycleRepeat = actions.cycleRepeat,
+                onOpenDevices = onOpenDevices,
+            )
+            // Buttons from extensions (player.buttons), under the player's own controls.
+            val extTrack = remember(state.title, state.artist) { com.music.spotui.extensions.Extensions.currentTrack() }
+            com.music.spotui.extensions.MirrorIndicator()
+            com.music.spotui.extensions.ExtensionPlayerButtons(extTrack)
+            Spacer(Modifier.height(18.dp))
+        }
     }
-    PlayerActionRow(
-        lyricsOpen = lyricsOpen,
-        queueOpen = queueOpen,
-        shuffleEnabled = state.shuffle || state.smart,
-        smartEnabled = state.smart,
-        repeatMode = state.repeatMode,
-        deviceActive = state.deviceName != null,
-        onToggleLyrics = onToggleLyrics,
-        onToggleQueue = onToggleQueue,
-        onToggleShuffle = actions.toggleShuffle,
-        onCycleRepeat = actions.cycleRepeat,
-        onOpenDevices = onOpenDevices,
-    )
-    // Buttons from extensions (player.buttons), under the player's own controls.
-    val extTrack = remember(state.title, state.artist) { com.music.spotui.extensions.Extensions.currentTrack() }
-    com.music.spotui.extensions.MirrorIndicator()
-    com.music.spotui.extensions.ExtensionPlayerButtons(extTrack)
-    Spacer(Modifier.height(18.dp))
 }
 
 /**
