@@ -1080,25 +1080,34 @@ private fun PlayerBackdrop(
     coverUrl: String = "",
     portrait: Boolean = false,
 ) {
-    MeshGradientBackground(
-        palette = if (blend == null) palette else lerp(outgoing, palette, blend.progress()),
-        trackKey = trackKey,
-        colorFadeMillis = if (blend == null) 1400 else 250,
-    )
-    if (portrait && coverUrl.isNotBlank()) {
-        GlideImage(
-            model = coverUrl,
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier
-                .fillMaxSize()
-                .graphicsLayer {
-                    scaleX = 1.35f
-                    scaleY = -1.35f
-                    alpha = 0.44f
-                },
-            requestBuilderTransform = { it.override(96).transform(BackdropBlurTransformation) },
+    // Keep the mesh gradient for landscape; portrait uses the artwork itself like Apple Music.
+    if (!portrait) {
+        MeshGradientBackground(
+            palette = if (blend == null) palette else lerp(outgoing, palette, blend.progress()),
+            trackKey = trackKey,
+            colorFadeMillis = if (blend == null) 1400 else 250,
         )
+    }
+    if (portrait && coverUrl.isNotBlank()) {
+        Crossfade(
+            targetState = coverUrl,
+            animationSpec = tween(durationMillis = 700, easing = FastOutSlowInEasing),
+            label = "portraitArtworkBackdrop",
+        ) { artworkUrl ->
+            GlideImage(
+                model = artworkUrl,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .graphicsLayer {
+                        scaleX = 1.35f
+                        scaleY = -1.35f
+                        alpha = 0.92f
+                    },
+                requestBuilderTransform = { it.override(160).transform(BackdropBlurTransformation) },
+            )
+        }
     }
     if (portrait) {
         Box(Modifier.fillMaxSize().background(PortraitBackdropShade))
@@ -1106,7 +1115,7 @@ private fun PlayerBackdrop(
 }
 
 private object BackdropBlurTransformation : com.bumptech.glide.load.resource.bitmap.BitmapTransformation() {
-    private val ID_BYTES = "revera.backdrop.blur.v1".toByteArray(Charsets.UTF_8)
+    private val ID_BYTES = "revera.backdrop.blur.v2".toByteArray(Charsets.UTF_8)
 
     override fun updateDiskCacheKey(messageDigest: java.security.MessageDigest) {
         messageDigest.update(ID_BYTES)
@@ -1130,8 +1139,8 @@ private object BackdropBlurTransformation : com.bumptech.glide.load.resource.bit
         val b = IntArray(w * h)
         src.getPixels(a, 0, w, 0, 0, w, h)
         if (src !== toTransform) src.recycle()
-        boxBlur(a, b, w, h, radius = 10)
-        boxBlur(b, a, w, h, radius = 10)
+        boxBlur(a, b, w, h, radius = 18)
+        boxBlur(b, a, w, h, radius = 18)
         out.setPixels(a, 0, w, 0, 0, w, h)
         return out
     }
