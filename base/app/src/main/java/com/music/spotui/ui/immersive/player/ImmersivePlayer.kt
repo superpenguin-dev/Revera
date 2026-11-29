@@ -179,7 +179,7 @@ internal val PLAYER_MAX_WIDTH = 560.dp
 /** How long the sleeve takes to travel between the full player and the header. */
 private const val PANEL_TRAVEL_MS = com.music.spotui.ui.immersive.motion.ImmersiveMotion.LONG_MS
 
-private val ArtCorner = RoundedCornerShape(18.dp)
+private val ArtCorner = RoundedCornerShape(24.dp)
 private const val HERO_FADE_FRACTION = 0.42f
 private const val MIX_BEAT_GROW = 0.025f
 
@@ -1197,7 +1197,7 @@ private fun RowScope.PlayerCredits(
     onMore: (() -> Unit)?,
     onCollapseLyrics: (() -> Unit)? = null,
 ) {
-    val lineH = if (state.adPlaying) 24.sp else 23.sp
+    val lineH = if (state.adPlaying) 25.sp else 27.sp
     Column(
         Modifier
             .weight(1f)
@@ -1230,7 +1230,7 @@ private fun RowScope.PlayerCredits(
             }
             Text(
                 text = if (state.adPlaying) stringResource(R.string.immersive_player_ad) else state.title,
-                style = Immersive.Title.copy(fontSize = 20.sp, lineHeight = lineH, fontWeight = FontWeight.Bold),
+                style = Immersive.Title.copy(fontSize = 22.sp, lineHeight = lineH, fontWeight = FontWeight.SemiBold),
                 color = Color.White,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -1245,8 +1245,8 @@ private fun RowScope.PlayerCredits(
             val lineScrolls = com.music.spotui.ui.components.rememberArtistLineScrolls(state.artist)
             Text(
                 text = credit?.takeIf { !lineScrolls.value } ?: androidx.compose.ui.text.AnnotatedString(state.artist),
-                style = Immersive.Title.copy(fontSize = 20.sp, lineHeight = lineH, fontWeight = FontWeight.W500),
-                color = tint.copy(alpha = 0.78f),
+                style = Immersive.Title.copy(fontSize = 16.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium),
+                color = tint.copy(alpha = 0.76f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 onTextLayout = { if (it.hasVisualOverflow) lineScrolls.value = true },
