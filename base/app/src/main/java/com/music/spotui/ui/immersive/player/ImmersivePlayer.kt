@@ -1102,9 +1102,9 @@ private fun PlayerBackdrop(
                 modifier = Modifier
                     .fillMaxSize()
                     .graphicsLayer {
-                        scaleX = 1.35f
-                        scaleY = -1.35f
-                        alpha = 0.92f
+                        scaleX = 1.48f
+                        scaleY = -1.48f
+                        alpha = 0.82f
                     },
                 requestBuilderTransform = { it.override(160).transform(BackdropBlurTransformation) },
             )
@@ -1140,8 +1140,8 @@ private object BackdropBlurTransformation : com.bumptech.glide.load.resource.bit
         val b = IntArray(w * h)
         src.getPixels(a, 0, w, 0, 0, w, h)
         if (src !== toTransform) src.recycle()
-        boxBlur(a, b, w, h, radius = 18)
-        boxBlur(b, a, w, h, radius = 18)
+        boxBlur(a, b, w, h, radius = 24)
+        boxBlur(b, a, w, h, radius = 24)
         out.setPixels(a, 0, w, 0, 0, w, h)
         return out
     }
@@ -1304,62 +1304,50 @@ private fun PlayerControlsBlock(
     onSourceLong: (() -> Unit)? = null,
     compact: Boolean = false,
 ) {
-    val surfaceShape = RoundedCornerShape(26.dp)
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(surfaceShape)
-            .background(
-                Brush.verticalGradient(
-                    listOf(
-                        Color.White.copy(alpha = 0.105f),
-                        Color.White.copy(alpha = 0.045f),
-                        Color.Black.copy(alpha = 0.12f),
-                    ),
-                ),
-            )
-            .border(1.dp, Color.White.copy(alpha = 0.14f), surfaceShape)
-            .padding(horizontal = 18.dp, vertical = 14.dp),
+            .padding(horizontal = 4.dp, vertical = 2.dp),
     ) {
-            PlayerScrubber(
-                state = state,
-                onSeek = actions.seekTo,
-                onSource = onSource,
-                onSourceLong = onSourceLong,
-            )
+        PlayerScrubber(
+            state = state,
+            onSeek = actions.seekTo,
+            onSource = onSource,
+            onSourceLong = onSourceLong,
+        )
+        Spacer(Modifier.height(14.dp))
+        TransportRow(
+            isPlaying = state.playing,
+            isLoading = state.buffering,
+            onPrevious = onPreviousStep,
+            onPlayPause = actions.playPause,
+            onNext = onNextStep,
+            compact = compact,
+        )
+        Spacer(Modifier.height(if (showVolume) 14.dp else 8.dp))
+        if (showVolume) {
+            VolumeRow(volume)
             Spacer(Modifier.height(8.dp))
-            TransportRow(
-                isPlaying = state.playing,
-                isLoading = state.buffering,
-                onPrevious = onPreviousStep,
-                onPlayPause = actions.playPause,
-                onNext = onNextStep,
-                compact = compact,
-            )
-            Spacer(Modifier.height(if (showVolume) 12.dp else 6.dp))
-            if (showVolume) {
-                VolumeRow(volume)
-                Spacer(Modifier.height(6.dp))
-            }
-            PlayerActionRow(
-                lyricsOpen = lyricsOpen,
-                queueOpen = queueOpen,
-                shuffleEnabled = state.shuffle || state.smart,
-                smartEnabled = state.smart,
-                repeatMode = state.repeatMode,
-                deviceActive = state.deviceName != null,
-                onToggleLyrics = onToggleLyrics,
-                onToggleQueue = onToggleQueue,
-                onToggleShuffle = actions.toggleShuffle,
-                onCycleRepeat = actions.cycleRepeat,
-                onOpenDevices = onOpenDevices,
-            )
-            // Buttons from extensions (player.buttons), under the player's own controls.
-            val extTrack = remember(state.title, state.artist) { com.music.spotui.extensions.Extensions.currentTrack() }
-            com.music.spotui.extensions.MirrorIndicator()
-            com.music.spotui.extensions.ExtensionPlayerButtons(extTrack)
-            Spacer(Modifier.height(18.dp))
         }
+        PlayerActionRow(
+            lyricsOpen = lyricsOpen,
+            queueOpen = queueOpen,
+            shuffleEnabled = state.shuffle || state.smart,
+            smartEnabled = state.smart,
+            repeatMode = state.repeatMode,
+            deviceActive = state.deviceName != null,
+            onToggleLyrics = onToggleLyrics,
+            onToggleQueue = onToggleQueue,
+            onToggleShuffle = actions.toggleShuffle,
+            onCycleRepeat = actions.cycleRepeat,
+            onOpenDevices = onOpenDevices,
+        )
+        // Keep extension-provided controls in the same player flow.
+        val extTrack = remember(state.title, state.artist) { com.music.spotui.extensions.Extensions.currentTrack() }
+        com.music.spotui.extensions.MirrorIndicator()
+        com.music.spotui.extensions.ExtensionPlayerButtons(extTrack)
+        Spacer(Modifier.height(10.dp))
+    }
 }
 
 /**
