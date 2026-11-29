@@ -806,7 +806,7 @@ internal fun TransportRow(
     onNext: () -> Unit,
     compact: Boolean = false,
 ) {
-    val playSize = if (compact) 58.dp else 74.dp
+    val playSize = if (compact) 64.dp else 78.dp
     val playTouch = if (compact) 76.dp else 92.dp
     val skipSize = if (compact) 44.dp else PLAYER_SKIP_ICON_SIZE
     Row(
@@ -838,6 +838,7 @@ internal fun TransportRow(
                     contentDescription = stringResource(if (isPlaying) R.string.immersive_player_pause else R.string.immersive_player_play),
                     size = playSize,
                     touchSize = playTouch,
+                    primary = true,
                     onClick = onPlayPause,
                 )
             }
@@ -863,6 +864,7 @@ private fun TransportGlyph(
     onClick: () -> Unit,
     heightScale: Float = 1f,
     kickDirection: Int = 0,
+    primary: Boolean = false,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
@@ -905,9 +907,10 @@ private fun TransportGlyph(
             Icon(
                 painter = painterResource(res),
                 contentDescription = contentDescription,
-                tint = Color.White,
+                tint = if (primary) Color(0xFF101014) else Color.White,
                 modifier = Modifier
                     .size(size)
+                    .then(if (primary) Modifier.clip(CircleShape).background(Color.White) else Modifier)
                     .graphicsLayer {
                         val s = pressScale * kickPop.value
                         translationX = kickX.value.dp.toPx()
