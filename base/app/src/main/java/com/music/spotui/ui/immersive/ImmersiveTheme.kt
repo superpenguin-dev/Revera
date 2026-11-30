@@ -37,7 +37,7 @@ object Immersive {
         if (com.music.spotui.data.preferences.WallpaperPref.active) Page.copy(alpha = 0f) else Page
     val Raised: Color get() = com.music.spotui.extensions.ExtensionLook.color(app.myspoti.extensions.UiStyle.SURFACE) ?: Color(0xFFFFFFFF)
     val Separator = Color(0xFF1C1C1E).copy(alpha = 0.08f)
-    // A theme's text and muted colours (Settings > Themes), else the app's white at three strengths.
+    // A theme's text and muted colours (Settings > Themes), else the app's ink and grey tones.
     val Text: Color get() = com.music.spotui.extensions.ExtensionLook.themeColor("text") ?: Color(0xFF1C1C1E)
     val TextSecondary: Color get() = com.music.spotui.extensions.ExtensionLook.themeColor("muted") ?: Color(0xFF6C6C70)
     val TextTertiary: Color get() = com.music.spotui.extensions.ExtensionLook.themeColor("muted")?.copy(alpha = 0.65f) ?: Color(0xFF8E8E93)
