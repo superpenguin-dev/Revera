@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -57,8 +58,8 @@ object Immersive {
 
     val Accent: Color get() = com.music.spotui.extensions.ExtensionLook.color(app.myspoti.extensions.UiStyle.ACCENT)
         ?: com.music.spotui.data.api.SupportReminder.run { if (immersiveAccentChosen) immersiveAccent.color else (trackAccent ?: Color(0xFFFA243C)) }
-    val GlassFill = Color(0xFFFDFDFE).copy(alpha = 0.92f)
-    val GlassEdge = Color(0xFF1C1C1E).copy(alpha = 0.07f)
+    val GlassFill: Color get() = if (darkPage) Color(0xFF2C2C34).copy(alpha = 0.88f) else Color(0xFFFDFDFE).copy(alpha = 0.92f)
+    val GlassEdge: Color get() = if (darkPage) Color.White.copy(alpha = 0.12f) else Color(0xFF1C1C1E).copy(alpha = 0.07f)
     /** The red of a destructive swipe, menu entry or confirmation (Leave, Remove, an error). */
     val Destructive = Color(0xFFFF453A)
 
