@@ -987,16 +987,6 @@ fun ImmersivePlayer(
                 }
                 }
                 }
-                if (heroMode) {
-                    Box(
-                        Modifier
-                            .fillMaxWidth()
-                            .height(statusTop + DISMISS_STRIP_HEIGHT + 28.dp)
-                            .align(Alignment.TopCenter)
-                            .graphicsLayer { alpha = (1f - collapse.value).coerceIn(0f, 1f) }
-                            .background(TopHeroScrim),
-                    )
-                }
                 }
             }
         }
@@ -1035,12 +1025,6 @@ private const val CANVAS_OPEN_ZOOM = 0.08f
 private const val CANVAS_COVER_GROW = 0.12f
 private val CanvasShade = Brush.verticalGradient(
     listOf(Color.Black.copy(alpha = 0.45f), Color.Black.copy(alpha = 0.05f), Color.Black.copy(alpha = 0.35f), Color.Black.copy(alpha = 0.8f)),
-)
-
-private val TopHeroScrim = Brush.verticalGradient(
-    0.00f to Color.Black.copy(alpha = 0.38f),
-    0.55f to Color.Black.copy(alpha = 0.14f),
-    1.00f to Color.Transparent,
 )
 
 private val PortraitBackdropShade = Brush.verticalGradient(
