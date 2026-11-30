@@ -21,7 +21,7 @@ import com.music.spotui.ui.look.ImmersiveSans
 
 /*
  * The Immersive look's tokens, shared by every Immersive screen so they read as one app:
- * a black page, Inter, large bold titles, rounded covers, translucent "glass" bars and an
+ * a soft light page, Manrope, large bold titles, rounded covers, translucent "glass" bars and an
  * accent taken from the playing cover where there is one.
  */
 object Immersive {
