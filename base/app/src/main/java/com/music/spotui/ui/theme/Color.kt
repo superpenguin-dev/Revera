@@ -3,7 +3,7 @@ package com.music.spotui.ui.theme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 
-/** The page: black with the AMOLED setting (an extension's look never undoes it), else a look's background or #121212. */
+/** The page: black with the AMOLED setting (an extension's look never undoes it), else a look's background or soft near-white. */
 val AppBackground: Color get() =
     if (app.myspoti.power.EnergySettings.oledBlack) Color.Black
     else com.music.spotui.extensions.ExtensionLook.color(app.myspoti.extensions.UiStyle.BACKGROUND) ?: Color(0xFFF6F6F8)
