@@ -907,10 +907,9 @@ private fun TransportGlyph(
             Icon(
                 painter = painterResource(res),
                 contentDescription = contentDescription,
-                tint = if (primary) Color(0xFF101014) else Color.White,
+                tint = Color.White,
                 modifier = Modifier
                     .size(size)
-                    .then(if (primary) Modifier.clip(CircleShape).background(Color.White) else Modifier)
                     .graphicsLayer {
                         val s = pressScale * kickPop.value
                         translationX = kickX.value.dp.toPx()
