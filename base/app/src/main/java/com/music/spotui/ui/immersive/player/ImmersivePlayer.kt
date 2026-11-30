@@ -1089,7 +1089,19 @@ private fun PlayerBackdrop(
                     .graphicsLayer {
                         scaleX = 1.62f
                         scaleY = -1.62f
-                        alpha = 0.72f
+                        alpha = 0.82f
+                        compositingStrategy = CompositingStrategy.Offscreen
+                    }
+                    .drawWithContent {
+                        drawContent()
+                        drawRect(
+                            brush = Brush.verticalGradient(
+                                0.00f to Color.Black,
+                                0.48f to Color.Black,
+                                1.00f to Color.Transparent,
+                            ),
+                            blendMode = BlendMode.DstIn,
+                        )
                     },
                 requestBuilderTransform = { it.override(160).transform(BackdropBlurTransformation) },
             )
