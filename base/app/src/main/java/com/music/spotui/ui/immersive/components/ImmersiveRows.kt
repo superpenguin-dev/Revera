@@ -49,7 +49,7 @@ import com.music.spotui.ui.components.DownloadBadge
 import com.music.spotui.ui.immersive.Immersive
 
 /** The cover of a row, and the height that lines the rows up (4 dp above and below it make [Immersive.RowHeight]). */
-private val RowCover = 52.dp
+private val RowCover = 56.dp
 
 /** A numbered row's track-number column, the number centred in it: room for three digits. */
 private val TrackNumberWidth = 24.dp
@@ -63,7 +63,7 @@ private val TrackNumberWidth = 24.dp
 private val RowMoreOutset = 20.dp
 
 /** Where a divider under a track row starts: clear of the cover. */
-val ImmersiveRowDividerInset = Immersive.Gutter + RowCover + 14.dp
+val ImmersiveRowDividerInset = Immersive.Gutter + RowCover + 16.dp
 
 private val RowTitle = Immersive.Body.copy(fontWeight = FontWeight.Medium)
 
@@ -241,7 +241,7 @@ private fun RowScaffold(
                     }
                 },
             )
-            .padding(horizontal = Immersive.Gutter, vertical = 4.dp),
+            .padding(horizontal = Immersive.Gutter, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         leading()
@@ -249,7 +249,7 @@ private fun RowScaffold(
         Column(Modifier.weight(1f)) {
             ImmersiveSongTitle(title = title, explicit = explicit, style = RowTitle, color = titleColor)
             if (subtitle.isNotBlank()) {
-                Spacer(Modifier.height(2.dp))
+                Spacer(Modifier.height(3.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     subtitleLeading?.invoke()
                     Text(
