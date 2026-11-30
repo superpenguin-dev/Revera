@@ -20,11 +20,11 @@ val PageFade: Color get() =
     if (com.music.spotui.data.preferences.WallpaperPref.active) AppBackground.copy(alpha = 0f) else AppBackground
 val GridBackground: Color get() = com.music.spotui.extensions.ExtensionLook.color(app.myspoti.extensions.UiStyle.SURFACE)
     ?: if (AppBackground.luminance() < 0.5f) tone(0xFF2A2A2A) else tone(0xFFFFFFFF)
-/** The accent (Spotify green, the colour chosen in the settings, the wallpaper's: see DynamicColorPref, or an extension's look). */
+/** The accent (Apffiy red by default, or the user's dynamic colour or extension theme). */
 val AppPalette: Color get() = AppAccent
 val AppAccent: Color get() =
     com.music.spotui.extensions.ExtensionLook.color(app.myspoti.extensions.UiStyle.ACCENT)
-        ?: com.music.spotui.data.preferences.DynamicColorPref.accent() ?: com.music.spotui.data.api.SupportReminder.accentColor
+        ?: com.music.spotui.data.preferences.DynamicColorPref.accent() ?: Color(0xFFFA243C)
 
 /** Primary text and icons. */
 val AppText: Color get() = com.music.spotui.extensions.ExtensionLook.themeColor("text")
