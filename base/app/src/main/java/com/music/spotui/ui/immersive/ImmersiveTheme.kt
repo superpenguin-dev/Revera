@@ -72,7 +72,7 @@ object Immersive {
     val CoverSmall: Shape = RoundedCornerShape(8.dp)
     val CoverMedium: Shape = RoundedCornerShape(14.dp)
     val CoverLarge: Shape = RoundedCornerShape(18.dp)
-    val Card: Shape = RoundedCornerShape(22.dp)
+    val Card: Shape = RoundedCornerShape(18.dp)
     val Button: Shape = RoundedCornerShape(16.dp)
 
     // Type (Inter, or the phone's system font when chosen in the settings: AppFontPref).
@@ -80,7 +80,7 @@ object Immersive {
         private val base = TextStyle(fontFamily = sans, color = Text)
         private val shown = TextStyle(fontFamily = display, color = Text)
         val largeTitle = shown.copy(fontSize = 34.sp, lineHeight = 40.sp, fontWeight = FontWeight.Bold)
-        val title = shown.copy(fontSize = 24.sp, lineHeight = 30.sp, fontWeight = FontWeight.Bold)
+        val title = shown.copy(fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold)
         val headline = shown.copy(fontSize = 20.sp, lineHeight = 25.sp, fontWeight = FontWeight.SemiBold)
         val body = base.copy(fontSize = 16.sp, lineHeight = 21.sp)
         val bodyStrong = body.copy(fontWeight = FontWeight.SemiBold)
