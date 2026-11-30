@@ -69,10 +69,10 @@ object Immersive {
     val Destructive = Color(0xFFFF453A)
 
     // Shapes.
-    val CoverSmall: Shape = RoundedCornerShape(6.dp)
-    val CoverMedium: Shape = RoundedCornerShape(12.dp)
-    val CoverLarge: Shape = RoundedCornerShape(16.dp)
-    val Card: Shape = RoundedCornerShape(18.dp)
+    val CoverSmall: Shape = RoundedCornerShape(8.dp)
+    val CoverMedium: Shape = RoundedCornerShape(14.dp)
+    val CoverLarge: Shape = RoundedCornerShape(18.dp)
+    val Card: Shape = RoundedCornerShape(22.dp)
     val Button: Shape = RoundedCornerShape(16.dp)
 
     // Type (Inter, or the phone's system font when chosen in the settings: AppFontPref).
@@ -105,10 +105,10 @@ object Immersive {
     val Lyric: TextStyle get() = type().lyric
 
     // Spacing.
-    val Gutter = 22.dp
-    val RowHeight = 64.dp
+    val Gutter = 24.dp
+    val RowHeight = 72.dp
     /** Room the floating tab bar and mini player take at the bottom of every page. */
-    val BottomChrome = 164.dp
+    val BottomChrome = 172.dp
 }
 
 /** A translucent bar or capsule (tab bar, mini player, menus). */
