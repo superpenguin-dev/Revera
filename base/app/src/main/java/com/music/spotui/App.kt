@@ -81,7 +81,7 @@ fun App() {
         if (playingCover.isBlank()) null else com.music.spotui.ui.immersive.Immersive.accentFromPalette(liveCoverPalette.colors)
     }
     val animatedTrackAccent by androidx.compose.animation.animateColorAsState(
-        targetValue = targetTrackAccent ?: androidx.compose.ui.graphics.Color(0xFFFF4F7B),
+        targetValue = targetTrackAccent ?: androidx.compose.ui.graphics.Color(0xFFFA243C),
         animationSpec = androidx.compose.animation.core.tween(750),
         label = "appTrackAccent",
     )
