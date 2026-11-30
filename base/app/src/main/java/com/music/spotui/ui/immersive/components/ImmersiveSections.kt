@@ -54,7 +54,7 @@ import com.music.spotui.ui.immersive.Immersive
  * Sized so a phone-width row shows two cards whole with the edge of a third showing: enough to say
  * the row scrolls without a card being half a card.
  */
-val ImmersiveShelfCardWidth = 150.dp
+val ImmersiveShelfCardWidth = 160.dp
 
 /** Share of the row a lead-shelf card takes, so the next one peeks in past it. */
 private const val HERO_CARD_FRACTION = 0.70f
