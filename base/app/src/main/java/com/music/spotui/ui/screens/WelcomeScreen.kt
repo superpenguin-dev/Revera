@@ -105,7 +105,7 @@ fun WelcomeScreen(onLogin: () -> Unit) {
                         .background(tone(0xFF181818)),
                 )
                 Spacer(Modifier.height(28.dp))
-                Text("Apffiy", color = Immersive.Text, fontFamily = ImmersiveSans, fontWeight = FontWeight.ExtraBold, fontSize = 40.sp,
+                Text(stringResource(R.string.brand_name), color = Immersive.Text, fontFamily = ImmersiveSans, fontWeight = FontWeight.ExtraBold, fontSize = 40.sp,
                     modifier = Modifier.rise(1))
                 Spacer(Modifier.height(12.dp))
                 Box(Modifier.rise(2)) { Features() }
@@ -134,7 +134,7 @@ fun WelcomeScreen(onLogin: () -> Unit) {
                         .then(if (focused) Modifier.border(2.dp, Immersive.Text.copy(alpha = 0.24f), RoundedCornerShape(18.dp)) else Modifier)
                         .background(Immersive.Accent),
                 ) {
-                    Text(stringResource(if (choosesAccount) R.string.welcome_start else R.string.welcome_login), color = Color.Black, fontFamily = AppSans,
+                    Text(stringResource(if (choosesAccount) R.string.welcome_start else R.string.welcome_login), color = Color.White, fontFamily = ImmersiveSans,
                         fontWeight = FontWeight.Bold, fontSize = 17.sp)
                 }
                 // Or the whole setup of another device of the user's, by its QR code (same Wi-Fi).
@@ -142,7 +142,7 @@ fun WelcomeScreen(onLogin: () -> Unit) {
                 var passFocused by remember { mutableStateOf(false) }
                 Text(
                     stringResource(R.string.pass_sign_in_with_device),
-                    color = AppText, fontFamily = AppSans, fontWeight = FontWeight.SemiBold, fontSize = 15.sp,
+                    color = Immersive.Text, fontFamily = ImmersiveSans, fontWeight = FontWeight.SemiBold, fontSize = 15.sp,
                     modifier = Modifier.padding(top = 10.dp)
                         .onFocusChanged { passFocused = it.isFocused }
                         .pressable(0.96f, onClick = { passing = true })
@@ -155,7 +155,7 @@ fun WelcomeScreen(onLogin: () -> Unit) {
                 // Spotify's sign-in is the account choice's to explain when it is not the next page.
                 if (!choosesAccount) Text(
                     stringResource(R.string.welcome_privacy),
-                    color = AppText.copy(alpha = 0.5f), fontFamily = AppSans, fontSize = 13.sp, lineHeight = 18.sp,
+                    color = Immersive.Text.copy(alpha = 0.5f), fontFamily = ImmersiveSans, fontSize = 13.sp, lineHeight = 18.sp,
                     textAlign = TextAlign.Center, modifier = Modifier.padding(top = 14.dp),
                 )
             }
@@ -176,7 +176,7 @@ internal fun Glow(modifier: Modifier = Modifier, alpha: Float = 0.30f) {
     Canvas(modifier) {
         val c = Offset(size.width * (0.5f + 0.12f * sin(phase)), size.height * (0.30f + 0.05f * cos(phase)))
         val r = size.width * 1.05f
-        drawCircle(Brush.radialGradient(listOf(AppAccent.copy(alpha = alpha), Color.Transparent), c, r), r, c)
+        drawCircle(Brush.radialGradient(listOf(Immersive.Accent.copy(alpha = alpha), Color.Transparent), c, r), r, c)
     }
 }
 
@@ -197,7 +197,7 @@ private fun Features() {
         while (true) { delay(2_400); index = (index + 1) % features.size }
     }
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(stringResource(R.string.welcome_lead), color = AppText.copy(alpha = 0.7f), fontFamily = AppSans,
+        Text(stringResource(R.string.welcome_lead), color = Immersive.Text.copy(alpha = 0.7f), fontFamily = ImmersiveSans,
             fontSize = 17.sp, textAlign = TextAlign.Center)
         AnimatedContent(
             targetState = index,
@@ -208,7 +208,7 @@ private fun Features() {
             },
             label = "feature",
         ) { i ->
-            Text(features[i], color = AppText, fontFamily = AppSans, fontWeight = FontWeight.Bold, fontSize = 19.sp,
+            Text(features[i], color = Immersive.Text, fontFamily = ImmersiveSans, fontWeight = FontWeight.Bold, fontSize = 19.sp,
                 textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 2.dp))
         }
     }
