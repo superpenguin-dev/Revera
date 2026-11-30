@@ -4,12 +4,14 @@ import android.app.Activity
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.lightColorScheme
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
@@ -20,7 +22,42 @@ import androidx.core.view.WindowCompat
  * Apple Music-inspired red accent, near-white background, crisp black text and soft
  * neutral surfaces, while extension themes can still supply their own colours.
  */
-private fun appleMusicColorScheme(accent: Color) = lightColorScheme(
+private fun appleMusicColorScheme(accent: Color): ColorScheme {
+    if (AppBackground.luminance() < 0.5f) return darkColorScheme(
+        primary = accent,
+        onPrimary = Color.White,
+        primaryContainer = Color(0xFF5C1223),
+        onPrimaryContainer = Color(0xFFFFD9E0),
+        secondary = Color(0xFFB3B3B8),
+        onSecondary = Color.Black,
+        secondaryContainer = Color(0xFF2C2C2E),
+        onSecondaryContainer = Color.White,
+        tertiary = accent,
+        onTertiary = Color.White,
+        background = AppBackground,
+        onBackground = AppText,
+        surface = AppBackground,
+        onSurface = AppText,
+        surfaceVariant = Color(0xFF2C2C2E),
+        onSurfaceVariant = AppMuted,
+        surfaceTint = Color.Transparent,
+        surfaceDim = AppBackground,
+        surfaceBright = Color(0xFF3A3A3C),
+        surfaceContainerLowest = AppBackground,
+        surfaceContainerLow = Color(0xFF1C1C1E),
+        surfaceContainer = Color(0xFF242426),
+        surfaceContainerHigh = Color(0xFF2C2C2E),
+        surfaceContainerHighest = Color(0xFF3A3A3C),
+        inverseSurface = Color.White,
+        inverseOnSurface = Color.Black,
+        inversePrimary = Color(0xFFFFB2BD),
+        outline = Color(0xFF727272),
+        outlineVariant = Color(0xFF3E3E3E),
+        error = Color(0xFFFF453A),
+        onError = Color.White,
+        scrim = Color.Black,
+    )
+    return lightColorScheme(
     primary = accent,
     onPrimary = Color.White,
     primaryContainer = Color(0xFFFFE8EC),
@@ -53,7 +90,8 @@ private fun appleMusicColorScheme(accent: Color) = lightColorScheme(
     error = Color(0xFFD70015),
     onError = Color.White,
     scrim = Color.Black,
-)
+    )
+}
 
 @Composable
 fun SpotuiTheme(
