@@ -3,7 +3,7 @@ package com.music.spotui.ui.theme
 import android.app.Activity
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -15,43 +15,43 @@ import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 
 /**
- * Spotify's dark palette, so the Material components that read the scheme (switches,
+ * Apffiy's light palette, so the Material components that read the scheme (switches,
  * sliders, dialogs, spinners, text fields, menus) look like the official app: accent
  * green on black, #121212 background, #1F1F1F/#282828 raised surfaces, #B3B3B3
  * secondary text, and no tonal tint on elevated surfaces.
  */
-private fun spotifyColorScheme(accent: Color) = darkColorScheme(
+private fun appleMusicColorScheme(accent: Color) = lightColorScheme(
     primary = accent,
-    onPrimary = Color.Black,
-    primaryContainer = accent,
-    onPrimaryContainer = Color.Black,
-    secondary = Color.White,
-    onSecondary = Color.Black,
-    secondaryContainer = Color(0xFF2A2A2A),
-    onSecondaryContainer = Color.White,
+    onPrimary = Color.White,
+    primaryContainer = Color(0xFFFFE8EC),
+    onPrimaryContainer = Color(0xFF8B0018),
+    secondary = Color(0xFF6C6C70),
+    onSecondary = Color.White,
+    secondaryContainer = Color(0xFFF1F1F4),
+    onSecondaryContainer = Color(0xFF1C1C1E),
     tertiary = accent,
-    onTertiary = Color.Black,
+    onTertiary = Color.White,
     background = AppBackground,
-    onBackground = Color.White,
+    onBackground = AppText,
     surface = AppBackground,
-    onSurface = Color.White,
-    surfaceVariant = Color(0xFF2A2A2A),
-    onSurfaceVariant = Color(0xFFB3B3B3),
+    onSurface = AppText,
+    surfaceVariant = Color(0xFFF1F1F4),
+    onSurfaceVariant = AppMuted,
     surfaceTint = Color.Transparent,
     surfaceDim = AppBackground,
-    surfaceBright = Color(0xFF2A2A2A),
+    surfaceBright = Color.White,
     surfaceContainerLowest = AppBackground,
-    surfaceContainerLow = Color(0xFF181818),
-    surfaceContainer = Color(0xFF1F1F1F),
-    surfaceContainerHigh = Color(0xFF282828),
-    surfaceContainerHighest = Color(0xFF3E3E3E),
-    inverseSurface = Color.White,
-    inverseOnSurface = Color.Black,
-    inversePrimary = accent,
-    outline = Color(0xFF727272),
-    outlineVariant = Color(0xFF3E3E3E),
-    error = Color(0xFFF3727F),
-    onError = Color.Black,
+    surfaceContainerLow = Color(0xFFF8F8FA),
+    surfaceContainer = Color(0xFFF2F2F5),
+    surfaceContainerHigh = Color(0xFFECECF0),
+    surfaceContainerHighest = Color(0xFFE5E5EA),
+    inverseSurface = Color(0xFF2C2C2E),
+    inverseOnSurface = Color.White,
+    inversePrimary = Color(0xFFFFB2BD),
+    outline = Color(0xFFC7C7CC),
+    outlineVariant = Color(0xFFE5E5EA),
+    error = Color(0xFFD70015),
+    onError = Color.White,
     scrim = Color.Black,
 )
 
@@ -67,8 +67,8 @@ fun SpotuiTheme(
     // A new wallpaper recreates the activity: its accent is read again (Material You, see DynamicColorPref).
     val configuration = androidx.compose.ui.platform.LocalConfiguration.current
     androidx.compose.runtime.remember(configuration) { com.music.spotui.data.preferences.DynamicColorPref.refresh() }
-    // Dark only, like Spotify: a saved choice from the withdrawn light palette is ignored.
-    val visualScheme: ColorScheme = spotifyColorScheme(AppAccent)
+    // A clean light palette across native Material controls, dialogs and settings.
+    val visualScheme: ColorScheme = appleMusicColorScheme(AppAccent)
     val view = LocalView.current
     if (!view.isInEditMode) {
         SideEffect {
@@ -89,15 +89,16 @@ fun SpotuiTheme(
                 window.attributes = attrs.apply { preferredRefreshRate = policy.displayRefreshCap; preferredDisplayModeId = modeId }
             }
             window.statusBarColor = Color.Transparent.toArgb()
-            // White icons on the dark palette.
-            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = false
+            // Match system-bar icon contrast to the actual page, including extension themes.
+            val lightSystemBars = androidx.core.graphics.ColorUtils.calculateLuminance(AppBackground.toArgb()) > 0.5
+            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = lightSystemBars
             // B19: the navigation bar was left to the system — a white band under the always-dark
             // UI (reported in the modal sheets, where the bar was opaque) with dark icons on it.
             window.navigationBarColor = Color.Transparent.toArgb()
             // Without this Android lays its own translucent scrim on a transparent bar (API 29+),
             // which showed as a differently coloured strip under the full-screen Canvas.
             window.isNavigationBarContrastEnforced = false
-            WindowCompat.getInsetsController(window, view).isAppearanceLightNavigationBars = false
+            WindowCompat.getInsetsController(window, view).isAppearanceLightNavigationBars = lightSystemBars
             // Behind the first frame and under overscroll: the palette's page colour.
             window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(AppBackground.toArgb()))
         }
