@@ -157,8 +157,8 @@ internal fun TabBarContent(
             reduceMotion = reduceMotion,
             contentKey = selectedTab,
         ) {
-            // Search is the odd one out: a circle of its own beside the pill.
-            listOf(Routes.Home, Routes.Library).forEach { item ->
+            // All three destinations share one balanced glass tab bar, like a native music app.
+            listOf(Routes.Home, Routes.Library, Routes.Search).forEach { item ->
                 val tint = if (selectedTab == item.route) Immersive.Accent else Immersive.Text.copy(alpha = 0.65f)
                 tab(
                     key = item.route,
@@ -170,8 +170,6 @@ internal fun TabBarContent(
                             color = tint,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                            // Three tabs in the pill: a long label (Bibliothèque, with large text) shrinks a little before it is cut,
-                            // and keeps clear of the tab's rounded ends, which clip its first and last letters.
                             autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = 10.sp, stepSize = 0.5.sp),
                             modifier = Modifier.padding(top = TAB_ICON_LABEL_GAP).padding(horizontal = 6.dp),
                         )
@@ -179,16 +177,6 @@ internal fun TabBarContent(
                     onClick = { currentOnTabClick(item) },
                 )
             }
-            standaloneTab(
-                key = Routes.Search.route,
-                icon = {
-                    TabIcon(
-                        Routes.Search,
-                        if (selectedTab == Routes.Search.route) Immersive.Accent else Immersive.Text.copy(alpha = 0.65f),
-                    )
-                },
-                onClick = { currentOnTabClick(Routes.Search) },
-            )
         }
     }
 }
