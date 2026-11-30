@@ -117,7 +117,7 @@ android {
     buildTypes {
         debug {
             // Installs next to the release apps (own data, own sign-in).
-            manifestPlaceholders["appLabel"] = if (automixLab) "Revera Mix Lab" else "Apffiy dev"
+            manifestPlaceholders["appLabel"] = if (automixLab) "Apffiy Mix Lab" else "Apffiy dev"
             manifestPlaceholders["cliEnabled"] = "true"
         }
         release {
@@ -127,7 +127,7 @@ android {
             // -PoverDev: the optimised build under the dev app's id, to measure the speed of a
             // beta on the test phone without replacing the signed beta installed there.
             if (findProperty("overDev") != null && !automixLab) {
-                manifestPlaceholders["appLabel"] = "Revera dev"
+                manifestPlaceholders["appLabel"] = "Apffiy dev"
             }
             // The Mix Lab stays drivable from the CLI in its optimised build, as in its debug one.
             if (automixLab) manifestPlaceholders["cliEnabled"] = "true"
