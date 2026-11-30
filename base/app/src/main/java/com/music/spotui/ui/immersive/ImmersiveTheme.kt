@@ -39,6 +39,8 @@ object Immersive {
     private val darkPage: Boolean get() = Page.luminance() < 0.5f
     val Raised: Color get() = com.music.spotui.extensions.ExtensionLook.color(app.myspoti.extensions.UiStyle.SURFACE)
         ?: if (darkPage) Color(0xFF1C1C1E) else Color.White
+    /** Recessed control surface for search fields and editable inputs. */
+    val InputFill: Color get() = if (darkPage) Color(0xFF2C2C2E) else Color(0xFFEDEDF0)
     val Separator: Color get() = if (darkPage) Color.White.copy(alpha = 0.10f) else Color(0xFF1C1C1E).copy(alpha = 0.08f)
     // A theme's text and muted colours (Settings > Themes), else contrast-aware ink and grey.
     val Text: Color get() = com.music.spotui.extensions.ExtensionLook.themeColor("text")
