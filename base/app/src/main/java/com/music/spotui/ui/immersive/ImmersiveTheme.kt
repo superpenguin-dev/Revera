@@ -27,7 +27,7 @@ import com.music.spotui.ui.look.ImmersiveSans
  */
 object Immersive {
     // Colours.
-    /** Black, or an extension's look background (unless the AMOLED setting is on). */
+    /** Page background: the AMOLED setting wins, then an extension theme, then the light default. */
     val Page: Color get() = if (app.myspoti.power.EnergySettings.oledBlack) Color.Black
         else com.music.spotui.extensions.ExtensionLook.color(app.myspoti.extensions.UiStyle.BACKGROUND) ?: Color(0xFFF6F6F8)
     /** What a page paints behind itself: [Page], or nothing while the wallpaper shows (see WallpaperPref). For a whole page's background only. */
@@ -36,12 +36,17 @@ object Immersive {
     /** The far end of a header's fade into the page: [Page], or the same colour with no alpha while the wallpaper shows. */
     val PageFade: Color get() =
         if (com.music.spotui.data.preferences.WallpaperPref.active) Page.copy(alpha = 0f) else Page
-    val Raised: Color get() = com.music.spotui.extensions.ExtensionLook.color(app.myspoti.extensions.UiStyle.SURFACE) ?: Color(0xFFFFFFFF)
-    val Separator = Color(0xFF1C1C1E).copy(alpha = 0.08f)
-    // A theme's text and muted colours (Settings > Themes), else the app's ink and grey tones.
-    val Text: Color get() = com.music.spotui.extensions.ExtensionLook.themeColor("text") ?: Color(0xFF1C1C1E)
-    val TextSecondary: Color get() = com.music.spotui.extensions.ExtensionLook.themeColor("muted") ?: Color(0xFF6C6C70)
-    val TextTertiary: Color get() = com.music.spotui.extensions.ExtensionLook.themeColor("muted")?.copy(alpha = 0.65f) ?: Color(0xFF8E8E93)
+    private val darkPage: Boolean get() = Page.luminance() < 0.5f
+    val Raised: Color get() = com.music.spotui.extensions.ExtensionLook.color(app.myspoti.extensions.UiStyle.SURFACE)
+        ?: if (darkPage) Color(0xFF1C1C1E) else Color.White
+    val Separator: Color get() = if (darkPage) Color.White.copy(alpha = 0.10f) else Color(0xFF1C1C1E).copy(alpha = 0.08f)
+    // A theme's text and muted colours (Settings > Themes), else contrast-aware ink and grey.
+    val Text: Color get() = com.music.spotui.extensions.ExtensionLook.themeColor("text")
+        ?: if (darkPage) Color.White else Color(0xFF1C1C1E)
+    val TextSecondary: Color get() = com.music.spotui.extensions.ExtensionLook.themeColor("muted")
+        ?: if (darkPage) Color.White.copy(alpha = 0.68f) else Color(0xFF6C6C70)
+    val TextTertiary: Color get() = com.music.spotui.extensions.ExtensionLook.themeColor("muted")?.copy(alpha = 0.65f)
+        ?: if (darkPage) Color.White.copy(alpha = 0.42f) else Color(0xFF8E8E93)
     var trackAccent by mutableStateOf<Color?>(null)
 
     fun accentFromPalette(colors: List<Color>): Color? {
