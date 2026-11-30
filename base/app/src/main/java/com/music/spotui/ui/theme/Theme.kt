@@ -18,8 +18,8 @@ import androidx.core.view.WindowCompat
 
 /**
  * Apffiy's light palette, so the Material components that read the scheme (switches,
- * sliders, dialogs, spinners, text fields, menus) look like the official app: accent
- * Apple Music-inspired red accent, near-white background, crisp black text and soft
+ * sliders, dialogs, spinners, text fields, menus) share the same Apple Music-inspired
+ * red accent, near-white background, crisp black text and soft
  * neutral surfaces, while extension themes can still supply their own colours.
  */
 private fun appleMusicColorScheme(accent: Color): ColorScheme {
