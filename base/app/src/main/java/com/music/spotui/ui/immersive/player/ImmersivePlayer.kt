@@ -734,7 +734,7 @@ fun ImmersivePlayer(
                 val statusTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
                 // The contained style shares the large-window square layout, while full screen
                 // keeps the current phone-first artwork treatment.
-                val heroMode = !window.large && com.music.spotui.data.preferences.ImmersivePlayerCoverPref.fullScreen
+                val heroMode = !window.large
                 Box(Modifier.fillMaxSize()) {
                 Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
                 Box(Modifier.fillMaxWidth().zIndex(2f)) {
@@ -1044,10 +1044,11 @@ private val TopHeroScrim = Brush.verticalGradient(
 )
 
 private val PortraitBackdropShade = Brush.verticalGradient(
-    0.00f to Color.Transparent,
-    0.42f to Color.Black.copy(alpha = 0.14f),
-    0.72f to Color.Black.copy(alpha = 0.22f),
-    1.00f to Color.Black.copy(alpha = 0.16f),
+    0.00f to Color.Black.copy(alpha = 0.18f),
+    0.30f to Color.Black.copy(alpha = 0.08f),
+    0.58f to Color.Black.copy(alpha = 0.34f),
+    0.78f to Color.Black.copy(alpha = 0.62f),
+    1.00f to Color.Black.copy(alpha = 0.78f),
 )
 
 /**
@@ -1102,9 +1103,9 @@ private fun PlayerBackdrop(
                 modifier = Modifier
                     .fillMaxSize()
                     .graphicsLayer {
-                        scaleX = 1.48f
-                        scaleY = -1.48f
-                        alpha = 0.82f
+                        scaleX = 1.62f
+                        scaleY = -1.62f
+                        alpha = 0.72f
                     },
                 requestBuilderTransform = { it.override(160).transform(BackdropBlurTransformation) },
             )
@@ -1140,8 +1141,8 @@ private object BackdropBlurTransformation : com.bumptech.glide.load.resource.bit
         val b = IntArray(w * h)
         src.getPixels(a, 0, w, 0, 0, w, h)
         if (src !== toTransform) src.recycle()
-        boxBlur(a, b, w, h, radius = 24)
-        boxBlur(b, a, w, h, radius = 24)
+        boxBlur(a, b, w, h, radius = 32)
+        boxBlur(b, a, w, h, radius = 32)
         out.setPixels(a, 0, w, 0, 0, w, h)
         return out
     }
@@ -1315,7 +1316,7 @@ private fun PlayerControlsBlock(
             onSource = onSource,
             onSourceLong = onSourceLong,
         )
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(18.dp))
         TransportRow(
             isPlaying = state.playing,
             isLoading = state.buffering,
@@ -1324,7 +1325,7 @@ private fun PlayerControlsBlock(
             onNext = onNextStep,
             compact = compact,
         )
-        Spacer(Modifier.height(if (showVolume) 14.dp else 8.dp))
+        Spacer(Modifier.height(if (showVolume) 18.dp else 14.dp))
         if (showVolume) {
             VolumeRow(volume)
             Spacer(Modifier.height(8.dp))
