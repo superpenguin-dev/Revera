@@ -1,7 +1,8 @@
 package com.music.spotui.ui.screens
 
 import com.music.spotui.ui.theme.tone
-import com.music.spotui.ui.theme.AppText
+import com.music.spotui.ui.immersive.Immersive
+import com.music.spotui.ui.look.ImmersiveSans
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterTransition
@@ -54,9 +55,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.myspoti.engine.R
 import com.music.spotui.ui.components.pressable
-import com.music.spotui.ui.theme.AppAccent
-import com.music.spotui.ui.theme.AppBackground
-import com.music.spotui.ui.theme.AppSans
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.foundation.border
@@ -84,7 +82,7 @@ fun WelcomeScreen(onLogin: () -> Unit) {
         alpha = v
         translationY = (1f - v) * 24.dp.toPx()
     }
-    Box(Modifier.fillMaxSize().background(com.music.spotui.ui.theme.PageFill)) {
+    Box(Modifier.fillMaxSize().background(Immersive.PageFill)) {
         Glow(Modifier.fillMaxSize())
         Box(Modifier.fillMaxSize().systemBarsPadding().padding(horizontal = 28.dp, vertical = 24.dp)) {
             Column(
@@ -107,7 +105,7 @@ fun WelcomeScreen(onLogin: () -> Unit) {
                         .background(tone(0xFF181818)),
                 )
                 Spacer(Modifier.height(28.dp))
-                Text(stringResource(R.string.brand_name), color = AppText, fontFamily = AppSans, fontWeight = FontWeight.ExtraBold, fontSize = 40.sp,
+                Text("Apffiy", color = Immersive.Text, fontFamily = ImmersiveSans, fontWeight = FontWeight.ExtraBold, fontSize = 40.sp,
                     modifier = Modifier.rise(1))
                 Spacer(Modifier.height(12.dp))
                 Box(Modifier.rise(2)) { Features() }
@@ -132,9 +130,9 @@ fun WelcomeScreen(onLogin: () -> Unit) {
                         .height(54.dp)
                         .then(if (tv) Modifier.focusRequester(focus).onFocusChanged { focused = it.isFocused } else Modifier)
                         .pressable(0.96f, onClick = onLogin)
-                        .clip(RoundedCornerShape(50))
-                        .then(if (focused) Modifier.border(3.dp, Color.White, RoundedCornerShape(50)) else Modifier)
-                        .background(AppAccent),
+                        .clip(RoundedCornerShape(18.dp))
+                        .then(if (focused) Modifier.border(2.dp, Immersive.Text.copy(alpha = 0.24f), RoundedCornerShape(18.dp)) else Modifier)
+                        .background(Immersive.Accent),
                 ) {
                     Text(stringResource(if (choosesAccount) R.string.welcome_start else R.string.welcome_login), color = Color.Black, fontFamily = AppSans,
                         fontWeight = FontWeight.Bold, fontSize = 17.sp)
